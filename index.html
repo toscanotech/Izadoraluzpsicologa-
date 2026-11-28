@@ -51,11 +51,39 @@
 .header.compact .nav.open a{display:block;padding:13px 16px;border-radius:10px}
 .header.compact .nav.open a:hover,.header.compact .nav.open a:focus-visible{background:#eaf4fc}
 @media(prefers-reduced-motion:reduce){.header,.header .brand,.header .nav,.header.compact .menu{transition:none}}
-.nav{gap:clamp(10px,1.35vw,18px);font-size:.77rem;white-space:nowrap}.header-row .brand{flex-shrink:0}@media(min-width:681px) and (max-width:1100px){.header .nav{display:none}.header .menu{display:grid;place-items:center;padding:8px;border-radius:12px;cursor:pointer}.header:not(.compact) .nav.open{display:flex;position:absolute;top:74px;right:16px;left:auto;width:min(315px,calc(100vw - 32px));background:#fffffffc;border:1px solid var(--line);border-radius:17px;padding:12px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 15px 35px #153d6625;white-space:normal}.header:not(.compact) .nav.open a{padding:12px 14px}}@media(max-width:680px){.header.compact .nav.open{max-height:min(75vh,520px);overflow-y:auto}}</style>
+.nav{gap:clamp(10px,1.35vw,18px);font-size:.77rem;white-space:nowrap}.header-row .brand{flex-shrink:0}@media(min-width:681px) and (max-width:1100px){.header .nav{display:none}.header .menu{display:grid;place-items:center;padding:8px;border-radius:12px;cursor:pointer}.header:not(.compact) .nav.open{display:flex;position:absolute;top:74px;right:16px;left:auto;width:min(315px,calc(100vw - 32px));background:#fffffffc;border:1px solid var(--line);border-radius:17px;padding:12px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 15px 35px #153d6625;white-space:normal}.header:not(.compact) .nav.open a{padding:12px 14px}}@media(max-width:680px){.header.compact .nav.open{max-height:min(75vh,520px);overflow-y:auto}}
+/* Menu unificado: mesmo painel flutuante em todas as posições da rolagem */
+@media(max-width:1100px){
+ .header .nav,.header.compact .nav{display:none;opacity:0;pointer-events:none}
+ .header .nav.open,.header.compact .nav.open,.header:not(.compact) .nav.open{
+  display:flex;position:fixed;top:calc(72px + env(safe-area-inset-top,0px));
+  right:clamp(14px,3.5vw,32px);left:auto;
+  width:min(340px,calc(100vw - 30px));max-height:min(72vh,520px);
+  overflow-y:auto;overscroll-behavior:contain;
+  flex-direction:column;align-items:stretch;gap:0;
+  padding:15px 17px;border:1px solid #e0eaf5;border-radius:24px;
+  background:#fff;box-shadow:0 18px 45px #1a426b27;
+  opacity:1;transform:none;pointer-events:auto;
+  white-space:normal;z-index:60;
+ }
+ .header .nav.open a,.header.compact .nav.open a,.header:not(.compact) .nav.open a{
+  display:block;padding:14px 15px;font-size:.9rem;line-height:1.4;
+  color:#243c54;font-weight:600;border-radius:12px;
+ }
+ .header .nav.open a:focus-visible,.header .nav.open a:hover{background:#edf5fc}
+ .header .menu{cursor:pointer}
+}
+@media(max-width:680px){
+ .header .nav.open,.header.compact .nav.open,.header:not(.compact) .nav.open{
+  top:calc(72px + env(safe-area-inset-top,0px));right:clamp(14px,3.5vw,28px);
+  width:min(340px,calc(100vw - 30px));padding:13px 15px;
+ }
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Izadora Luz","jobTitle":"Psicóloga clínica","identifier":"CRP 01/23348","sameAs":["https://www.instagram.com/psicologa.izadora/"],"description":"Atendimento psicológico on-line com abordagem TCC."}</script>
 </head>
 <body>
-<header class="header"><div class="wrap header-row"><a class="brand" href="#inicio" aria-label="Izadora Luz, voltar ao início"><span class="mark">Ψ</span><span><b>Izadora Luz</b><small>Psicóloga clínica</small></span></a><button class="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" id="menu">☰</button><nav class="nav" id="nav" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#sobre">Quem sou eu</a><a href="#atuacao">Áreas de atuação</a><a href="#beneficios">Benefícios da terapia</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas frequentes</a><a href="#contato">Agendamento</a></nav></div></header>
+<header class="header"><div class="wrap header-row"><a class="brand" href="#inicio" aria-label="Izadora Luz, voltar ao início"><span class="mark">Ψ</span><span><b>Izadora Luz</b><small>Psicóloga clínica</small></span></a><button class="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav" id="menu">☰</button><nav class="nav" id="nav" aria-label="Navegação principal"><a href="#sobre">Quem sou eu</a><a href="#atuacao">Áreas de atuação</a><a href="#beneficios">Benefícios da terapia</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas frequentes</a><a href="#contato">Agendamento</a></nav></div></header>
 <main>
 <section class="hero" id="inicio"><div class="wrap hero-grid"><div class="hero-copy reveal"><div class="eyebrow">Psicologia clínica • Atendimento on-line</div><h1>Um espaço para <span class="accent">acolher</span> quem você é.</h1><p>A escuta, o cuidado e o autoconhecimento podem abrir caminhos para viver com mais equilíbrio e consciência.</p><div class="actions"><a class="btn" href="#contato">Agende sua sessão ↗</a><a class="btn alt" href="#sobre">Conheça meu trabalho</a></div><div class="detail">♡ Psicóloga Izadora Luz • CRP 01/23348</div></div><div class="portrait reveal"><div class="fallback" aria-hidden="true"><span>Ψ</span></div><img src="assets/izadora-luz.webp" alt="Psicóloga Izadora Luz" onerror="this.style.visibility='hidden'"><div class="portrait-note"><small>Izadora Luz</small>“Você não precisa enfrentar tudo sozinha.”</div></div></div></section>
 <section class="section white" id="sobre"><div class="wrap about-grid"><div class="psi-art reveal"><div class="about-photo"><img src="assets/izadora-luz.webp" alt="Retrato profissional de Izadora Luz, psicóloga clínica" loading="lazy" width="320" height="427"></div><div class="symbol-corner" aria-hidden="true">Ψ</div><div class="about-caption">Izadora Luz<small>Psicóloga clínica</small></div></div><div class="reveal"><div class="eyebrow">Quem sou eu</div><h2>A escuta pode ser o início de uma <span class="accent">nova perspectiva.</span></h2><p>Sou <strong>Izadora Luz, psicóloga clínica, CRP 01/23348</strong>. Acredito na importância de oferecer um espaço de acolhimento, respeito e escuta sem julgamentos.</p><p>Meu trabalho é voltado ao cuidado com a saúde emocional, ao autoconhecimento e à compreensão dos desafios da vida, incluindo vínculos afetivos, ansiedade, estresse e transtorno bipolar.</p><p>Atuo com referência à <strong>Terapia Cognitivo-Comportamental (TCC)</strong>, em atendimentos on-line.</p><span class="chip">✦ Cuidar de si também é uma forma de coragem.</span></div></div></section>
