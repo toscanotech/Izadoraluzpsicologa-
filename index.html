@@ -37,6 +37,20 @@
 @media(max-width:680px){.therapy-benefits{padding:73px 0}.therapy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.therapy-item{padding:22px 10px 20px;min-height:215px;border-radius:18px}.therapy-symbol{height:70px;width:70px;margin-bottom:16px}.therapy-symbol span{font-size:2rem}.therapy-item strong{font-size:.78rem;padding:5px 9px}.therapy-item p{font-size:.79rem}.therapy-message{margin-top:35px}}
 @media(max-width:365px){.therapy-grid{grid-template-columns:1fr}.therapy-item{min-height:auto}}
 @media(prefers-reduced-motion:reduce){.therapy-item{transition:none}}
+
+/* Cabeçalho que desaparece, preservando somente o menu flutuante */
+.header{transition:background .38s ease,border-color .38s ease,box-shadow .38s ease}
+.header .brand,.header .nav{transition:opacity .35s ease,transform .35s ease}
+.header.compact{background:transparent;border-color:transparent;backdrop-filter:none;box-shadow:none;pointer-events:none}
+.header.compact .header-row{min-height:0;height:0;overflow:visible}
+.header.compact .brand{opacity:0;transform:translateY(-18px);visibility:hidden;pointer-events:none}
+.header.compact .menu{display:grid;place-items:center;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:clamp(14px,3vw,32px);width:49px;height:49px;border:1px solid #cadff1;border-radius:16px;background:#f9fcfff2;color:var(--navy);box-shadow:0 8px 26px #153d6630;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:40;pointer-events:auto;transition:background .2s ease,transform .2s ease}
+.header.compact .menu:active{transform:scale(.95)}
+.header.compact .nav{display:none;opacity:0;pointer-events:none}
+.header.compact .nav.open{display:flex;position:fixed;top:calc(69px + env(safe-area-inset-top,0px));right:clamp(14px,3vw,32px);left:auto;width:min(320px,calc(100vw - 28px));flex-direction:column;align-items:stretch;gap:0;padding:12px;border:1px solid #d7e6f5;border-radius:18px;background:#fffffffa;box-shadow:0 15px 45px #153d6630;opacity:1;transform:none;pointer-events:auto;z-index:39}
+.header.compact .nav.open a{display:block;padding:13px 16px;border-radius:10px}
+.header.compact .nav.open a:hover,.header.compact .nav.open a:focus-visible{background:#eaf4fc}
+@media(prefers-reduced-motion:reduce){.header,.header .brand,.header .nav,.header.compact .menu{transition:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Izadora Luz","jobTitle":"Psicóloga clínica","identifier":"CRP 01/23348","sameAs":["https://www.instagram.com/psicologa.izadora/"],"description":"Atendimento psicológico on-line com abordagem TCC."}</script>
 </head>
@@ -73,7 +87,15 @@
 <footer class="footer"><div class="wrap"><div class="footer-row"><div><a href="#inicio" class="brand"><span class="mark">Ψ</span><span><b>Izadora Luz</b><small>Psicóloga clínica</small></span></a><p>CRP 01/23348 • Atendimento on-line</p></div><div class="footer-links"><a href="https://www.instagram.com/psicologa.izadora/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://wa.me/5561981072829" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="#inicio">Voltar ao topo ↑</a></div></div><div class="copyright">© <span id="year"></span> Izadora Luz. Todos os direitos reservados. · Desenvolvido por <a href="https://toscanotech.com.br/" target="_blank" rel="noopener noreferrer">ToscanoTech</a>.</div></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+const header=document.querySelector('.header'),menu=document.getElementById('menu'),nav=document.getElementById('nav');
+const closeMenu=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menu');menu.textContent='☰';};
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');menu.textContent=open?'×':'☰';});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))closeMenu()});
+let compact=false;
+function updateHeader(){const next=window.scrollY>110;if(next!==compact){compact=next;header.classList.toggle('compact',compact);closeMenu();}}
+window.addEventListener('scroll',updateHeader,{passive:true});updateHeader();
 const reveal=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08});reveal.forEach(el=>obs.observe(el))}else reveal.forEach(el=>el.classList.add('visible'));
 document.getElementById('lead-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;if(!f.reportValidity())return;const n=f.elements.name.value.trim(),s=f.elements.subject.value,m=f.elements.message.value.trim();if(!n||!s)return;const body='Olá, Izadora! Meu nome é '+n+'.\n\nAssunto: '+s+'.'+(m?'\nObservação: '+m:'')+'\n\nGostaria de receber mais informações sobre o atendimento on-line.';const url='https://wa.me/5561981072829?text='+encodeURIComponent(body);const w=window.open(url,'_blank','noopener,noreferrer');if(!w)window.location.href=url});
 </script></body></html>
