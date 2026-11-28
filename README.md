@@ -20,3 +20,5 @@ Inclui responsividade, rótulos de formulário, respeito à preferência por mov
 
 ---
 Desenvolvido pela [ToscanoTech](https://toscanotech.com.br/).
+
+Cloudflare Pages: https://izadora-luz-psicologa.pages.dev/
